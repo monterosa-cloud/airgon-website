@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.airgon-group.com/</loc>
-    <lastmod>2026-04-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://www.airgon-group.com/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.airgon-group.com/metiers.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.airgon-group.com/valeur.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.airgon-group.com/equipe.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.airgon-group.com/contact.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.airgon-group.com/nl/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.airgon-group.com/nl/metiers.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.airgon-group.com/nl/valeur.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.airgon-group.com/nl/equipe.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.airgon-group.com/nl/contact.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.airgon-group.com/en/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.airgon-group.com/en/metiers.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.airgon-group.com/en/valeur.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.airgon-group.com/en/equipe.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.airgon-group.com/en/contact.html</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>

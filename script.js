@@ -1,135 +1,54 @@
-// =============================================
-// MONTE ROSA – SCRIPT PRINCIPAL
-// =============================================
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-// ── Navbar scroll effect ──────────────────────
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 60) {
-    navbar.classList.add('scrolled');
-  } else {
-    navbar.classList.remove('scrolled');
-  }
-}, { passive: true });
+// Apparitions
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  io.unobserve(e.target); e.target.classList.add('in');
+}), { threshold: .05 });
+$$('.reveal').forEach(el => io.observe(el));
 
-// ── Mobile menu ──────────────────────────────
-const hamburger = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobileMenu');
-
-hamburger.addEventListener('click', () => {
-  mobileMenu.classList.toggle('open');
+// Onglets : coupe du bâtiment
+$$('[data-tabs]').forEach(box => {
+  const tabs = $$('[data-t]', box), panels = $$('[data-p]', box);
+  let timer, i = 0;
+  const show = id => {
+    box.dataset.active = id;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.t === id));
+    panels.forEach(p => p.classList.toggle('on', p.dataset.p === id));
+  };
+  // défilement automatique toutes les 4 s ; un clic choisit un métier puis le défilement reprend
+  const start = () => {
+    clearInterval(timer);
+    if (!('auto' in box.dataset) || calm) return;
+    timer = setInterval(() => {
+      if (box.querySelector(':focus-visible')) return; // pause pendant la navigation au clavier
+      i = (i + 1) % tabs.length; show(tabs[i].dataset.t);
+    }, +box.dataset.delay || 4000);
+  };
+  tabs.forEach((t, n) => t.addEventListener('click', () => { i = n; show(t.dataset.t); start(); }));
+  show(tabs[0].dataset.t); start();
+  // lien direct vers un métier (metiers.html#froid)
+  const fromHash = () => {
+    const n = tabs.findIndex(t => t.dataset.t === location.hash.slice(1));
+    if (n < 0) return;
+    i = n; show(tabs[n].dataset.t); start(); box.scrollIntoView();
+  };
+  fromHash(); addEventListener('hashchange', fromHash);
 });
 
-function closeMenu() {
-  mobileMenu.classList.remove('open');
-}
+// Équipe : fiche détaillée en fenêtre
+$$('[data-open]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.open).showModal()));
+$$('dialog').forEach(d => d.addEventListener('click', e => {
+  if (e.target === d || e.target.closest('[data-close]')) d.close();
+}));
 
-// ── Fade-in on scroll ─────────────────────────
-const fadeEls = document.querySelectorAll('.fade-in');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
-    if (entry.isIntersecting) {
-      // Stagger siblings in the same grid
-      const siblings = [...entry.target.parentElement.querySelectorAll('.fade-in')];
-      const idx = siblings.indexOf(entry.target);
-      setTimeout(() => {
-        entry.target.classList.add('visible');
-      }, idx * 80);
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+// Contact : profil présélectionné depuis « Postuler »
+const profil = document.querySelector('select[name=profil]');
+if (profil && location.hash === '#candidat') profil.value = 'candidat';
 
-fadeEls.forEach(el => observer.observe(el));
-
-// ── Animated counters ─────────────────────────
-const statNumbers = document.querySelectorAll('.stat-number[data-target]');
-let countersStarted = false;
-
-function animateCounters() {
-  statNumbers.forEach(el => {
-    const target = parseInt(el.getAttribute('data-target'));
-    const prefix = el.getAttribute('data-prefix') || '';
-    const suffix = el.getAttribute('data-suffix') || '';
-    const duration = 1800;
-    const steps = 50;
-    const increment = target / steps;
-    let current = 0;
-    let step = 0;
-
-    const timer = setInterval(() => {
-      step++;
-      current = Math.min(Math.round(increment * step), target);
-      el.textContent = prefix + current + suffix;
-      if (step >= steps) clearInterval(timer);
-    }, duration / steps);
-  });
-}
-
-const statsSection = document.getElementById('stats');
-const statsObserver = new IntersectionObserver((entries) => {
-  if (entries[0].isIntersecting && !countersStarted) {
-    countersStarted = true;
-    animateCounters();
-    statsObserver.disconnect();
-  }
-}, { threshold: 0.4 });
-if (statsSection) statsObserver.observe(statsSection);
-
-// ── Contact form ──────────────────────────────
-function handleSubmit(e) {
-  e.preventDefault();
-  const btn = e.target.querySelector('button[type="submit"]');
-  const success = document.getElementById('df-success');
-
-  btn.style.opacity = '0.5';
-  btn.disabled = true;
-
-  // Simulated delay (replace with real fetch/API call)
-  setTimeout(() => {
-    success.style.display = 'block';
-    btn.style.opacity = '1';
-    btn.disabled = false;
-    e.target.reset();
-  }, 1200);
-}
-
-// ── FAQ accordion ─────────────────────────────
-function toggleFaq(btn) {
-  const item = btn.closest('.faq-item');
-  const isOpen = item.classList.contains('open');
-  // Close all
-  document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
-  // Open clicked if it was closed
-  if (!isOpen) item.classList.add('open');
-}
-
-// ── Smooth scroll for anchor links ────────────
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener('click', (e) => {
-    const href = link.getAttribute('href');
-    if (href === '#') return;
-    const target = document.querySelector(href);
-    if (target) {
-      e.preventDefault();
-      const offset = 80;
-      const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  });
+// Menu des langues : se ferme au clic ailleurs ou avec Échap
+$$('.lang').forEach(m => {
+  addEventListener('click', e => { if (!m.contains(e.target)) m.open = false; });
+  addEventListener('keydown', e => { if (e.key === 'Escape') m.open = false; });
 });
-
-// ── Ressources accordion (Ce que nous apportons) ─────
-function toggleRessource(btn) {
-  const item = btn.closest('.ressource-item');
-  const wasOpen = item.classList.contains('open');
-  document.querySelectorAll('#ressourcesList .ressource-item').forEach(el => {
-    el.classList.remove('open');
-    const b = el.querySelector('.ressource-question');
-    if (b) b.setAttribute('aria-expanded', 'false');
-  });
-  if (!wasOpen) {
-    item.classList.add('open');
-    btn.setAttribute('aria-expanded', 'true');
-  }
-}
