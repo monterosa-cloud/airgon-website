@@ -192,3 +192,5 @@ html:not(.js) .step{grid-area:auto;margin-bottom:32px}
 .legal a{color:inherit;text-decoration:underline}
 
 @media(min-width:1000px){.hero h1 .line{white-space:nowrap}}
+@media(min-width:1000px){.hero-text{width:auto;margin:0;padding-left:40px}.hero h1{font-size:clamp(2.4rem,3.7vw,3.5rem)}.hero p{max-width:44ch}}
+@media(min-width:1000px){.hero{align-items:flex-end}.hero-text{padding-bottom:44px}}
