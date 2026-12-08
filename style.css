@@ -190,3 +190,5 @@ html:not(.js) .step{grid-area:auto;margin-bottom:32px}
 /* nom sous la photo : le logo des polos reste entièrement visible */
 .member .card{aspect-ratio:auto;padding:0}.member .card img{display:block;height:auto;aspect-ratio:4/5}.member .who{display:block;position:relative;padding:18px 22px 20px;background:var(--navy)}
 .legal a{color:inherit;text-decoration:underline}
+
+@media(min-width:1000px){.hero h1 .line{white-space:nowrap}}
