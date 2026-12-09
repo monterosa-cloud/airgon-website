@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script>
+// Langue automatique : à la première visite sur une page française, on suit la langue du navigateur (nl, en ; autre langue = en).
+// Un choix fait dans le menu des langues est mémorisé (script.js) et prioritaire.
+(function(){try{
+var ua=navigator.userAgent||'';if(/bot|crawl|spider|slurp|lighthouse|prerender/i.test(ua))return;
+if(document.referrer){try{if(new URL(document.referrer).host===location.host)return}catch(e){}}
+var l=null;try{l=localStorage.getItem('airgon-lang')}catch(e){}
+if(l!=='fr'&&l!=='nl'&&l!=='en'){l='en';var L=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'];
+for(var i=0;i<L.length;i++){var c=String(L[i]).slice(0,2).toLowerCase();if(c==='fr'||c==='nl'||c==='en'){l=c;break}}}
+if(l==='fr')return;
+var f=location.pathname.split('/').pop()||'index.html';
+location.replace('/'+l+'/'+f+location.search+location.hash);
+}catch(e){}})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notre valeur ajoutée · Airgon</title>
@@ -9,7 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="style.css?v=ceed142d">
 <script>document.documentElement.classList.add('js')</script>
-<script src="script.js?v=a604817a" defer></script>
+<script src="script.js?v=c7d35365" defer></script>
 </head>
 <body>
 <header><div class="wrap bar"><a class="logo" href="index.html"><img src="assets/logo.svg" alt="Airgon, accueil"></a><nav><a href="index.html">Accueil</a><a href="metiers.html">Nos métiers</a><a href="valeur.html" aria-current=page>Notre valeur ajoutée</a><a href="equipe.html">Équipe</a></nav><details class="lang"><summary>FR</summary><div><a href="valeur.html" lang="fr" aria-current=true>Français</a><a href="nl/valeur.html" lang="nl">Nederlands</a><a href="en/valeur.html" lang="en">English</a></div></details><a class="btn solid head" href="contact.html">Nous contacter</a></div></header>

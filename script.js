@@ -52,3 +52,8 @@ $$('.lang').forEach(m => {
   addEventListener('click', e => { if (!m.contains(e.target)) m.open = false; });
   addEventListener('keydown', e => { if (e.key === 'Escape') m.open = false; });
 });
+
+// Langue : on mémorise le choix fait dans le menu, pour qu'il l'emporte sur la langue du navigateur
+$$('.lang a[lang]').forEach(a => a.addEventListener('click', () => {
+  try { localStorage.setItem('airgon-lang', a.lang); } catch (e) {}
+}));
