@@ -34,6 +34,7 @@
   --ease:cubic-bezier(.2,.7,.2,1);
   --maxw:1180px;
   --symbol:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjExNjAgNjcgMzc5IDM3OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTExNjYgMjU2TDEyNTcgOTdIMTQ0NEwxNTMzIDI1NkwxNDQ0IDQxNkgxMjU3WiIvPjxjaXJjbGUgY3g9IjEzNDkiIGN5PSIyNTYiIHI9IjEwOSIvPjwvc3ZnPg==);
+  --hbar:60px;--frame:20px;--frame-r:20px;   /* barre du haut ; marge et coins du cadre de l'accueil (valeurs du site) */
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-snap-type:y proximity;background:var(--navy-900)}
@@ -51,10 +52,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky-2);outline-offs
 
 /* ---------- chrome ---------- */
 .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--sky);z-index:60;transition:width .15s linear}
-.topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px 28px;pointer-events:none;background:rgba(4,22,53,.94);border-bottom:1px solid var(--line);opacity:0;transform:translateY(-8px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;height:var(--hbar);padding:0 28px;pointer-events:none;background:rgba(4,22,53,.94);border-bottom:1px solid var(--line);opacity:0;transform:translateY(-8px);transition:opacity .4s var(--ease),transform .4s var(--ease),background-color .45s var(--ease),border-color .45s var(--ease)}
 .topbar.on{opacity:1;transform:none}
 .topbar .logo-link{pointer-events:auto;display:block}
-.topbar .logo-sm{height:17px;width:auto;aspect-ratio:1829/335;display:block;color:#fff}
+.topbar .logo-sm{height:17px;width:auto;aspect-ratio:1829/335;display:block;color:#fff;transition:color .45s var(--ease),height .45s var(--ease)}
 .topbar .counter{font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
 .topbar .counter b{color:var(--sky-2);font-weight:600}
 .dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .4s var(--ease)}
@@ -82,11 +83,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky-2);outline-offs
 .flipx svg{transform:rotate(180deg)}
 .tb-left{display:flex;align-items:center;gap:18px;pointer-events:auto;flex:none}
 .topbar{gap:16px}
-.topbar .counter{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.topbar .counter{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;transition:opacity .3s var(--ease)}
 @media (max-width:520px){.topbar .counter{font-size:12px;letter-spacing:.06em}.tb-left{gap:10px}}
-.home-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:var(--r-sm);border:1px solid var(--line-2);transition:color .25s,border-color .25s}
+.home-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:var(--r-sm);border:1px solid var(--line-2);transition:color .25s,border-color .25s,opacity .3s var(--ease)}
 .home-link:hover{color:var(--text);border-color:var(--sky-2)}
 .home-link svg{width:15px;height:15px}
+/* accueil : la même barre, en blanc, avec le logo bleu du site ; ni bouton « Accueil » ni nom de page */
+.js body[data-view="home"] .topbar{opacity:1;transform:none;background:#fff;border-bottom-color:#e3eaf5}
+.js body[data-view="home"] .topbar .logo-sm{color:#1b52d6;height:21px}
+.js body[data-view="home"] .topbar .home-link,.js body[data-view="home"] .topbar .counter{opacity:0;visibility:hidden}
 .fin .cta-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 
 /* ---------- slides ---------- */
@@ -95,9 +100,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky-2);outline-offs
 
 /* accueil */
 /* cadre clair autour du panneau sombre, comme les blocs du site (marge 20 px, coins 20 px ; 10 et 16 px sur téléphone) */
-.hero{padding:0;background:#fbfcfe}
-.hero-bg{position:absolute;inset:20px;border-radius:20px;overflow:hidden;z-index:-1;background:radial-gradient(900px 520px at 50% 45%,rgba(24,84,216,.42),transparent 65%),var(--navy-950)}
-@media (max-width:760px){.hero-bg{inset:10px;border-radius:16px}}
+.slide.hero{padding:0;background:#fbfcfe}
+.js .slide.hero{padding-top:var(--hbar)}   /* le contenu se centre dans le panneau, sous la barre */
+.hero-bg{position:absolute;inset:var(--frame);border-radius:var(--frame-r);overflow:hidden;z-index:-1;background:radial-gradient(900px 520px at 50% 45%,rgba(24,84,216,.42),transparent 65%),var(--navy-950)}
+.js .hero-bg{top:calc(var(--hbar) + var(--frame))}
+@media (max-width:760px){:root{--frame:10px;--frame-r:16px}}
 .hero-floor{position:absolute;left:0;right:0;bottom:0;height:34%;opacity:.75;-webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%)}
 .hero-floor .waves{width:100%;height:100%}
 .hero-symbol{position:absolute;right:0;top:0;width:min(42vw,580px);aspect-ratio:1/1;transform:translate(17%,-40%);background:var(--symbol) no-repeat center/contain;opacity:.2}
@@ -108,7 +115,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky-2);outline-offs
 .hero-cta{opacity:0;animation:fadeUp 1s var(--ease) 1.25s forwards;margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 /* deux boutons d'accueil de même largeur */
 .hero-in{max-width:1060px}
-@media (max-width:760px){.hero-in{padding:0 30px}}
+@media (max-width:760px){.hero-in{padding:0 50px}}
 .hero-cta.two{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:14px;width:min(92vw,1010px)}
 .hero-cta.two .btn{justify-content:center;width:100%;height:100%;max-width:none;white-space:nowrap;text-align:center}
 @media (max-width:1060px){.hero-cta.two{grid-template-columns:1fr;width:min(100%,500px)}.hero-cta.two .btn{white-space:normal}}
@@ -328,7 +335,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky-2);outline-offs
 }
 @media (min-width:981px) and (max-height:800px){
   .slide{min-height:auto;padding:56px 28px 48px}
-  .hero{min-height:100vh;min-height:100svh;padding:0}
+  .hero{min-height:100vh;min-height:100svh}
   .topic h2{font-size:clamp(28px,3.4vw,40px);margin:8px 0 10px}
   .topic .headline{font-size:clamp(18px,1.5vw,20px)}
   .topic .body{font-size:16px}
@@ -349,7 +356,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky-2);outline-offs
   .panel{width:min(100%,500px)}
   .dots{display:none}
   .topic .bg-symbol{display:none}
-  .topbar{padding:12px 18px}
+  :root{--hbar:54px}
+  .topbar{padding:0 18px}
   .navbtns{display:none}
   .members{grid-template-columns:1fr;max-width:460px}.team .bottom{flex-direction:column;text-align:center}
   .pillars{grid-template-columns:1fr 1fr}.pillar,.pillar:nth-child(4),.pillar:nth-child(5){grid-column:auto}
@@ -367,7 +375,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky-2);outline-offs
 }
 /* écran très bas (téléphone tenu à l'horizontale) : accueil compact, tout tient dans le panneau */
 @media (max-height:500px){
-  .hero{padding:0 20px}
   .hero-in{gap:12px}
   .hero-logo{width:min(40vw,280px)}
   .hero-tag{font-size:19px;max-width:none}
@@ -390,6 +397,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky-2);outline-offs
   .reveal,.copy.reveal .bullets li{opacity:1!important;transform:none!important}
   .g-row i,.bars i,.steps li,.tl-steps li::before{transform:none!important}.checks li{opacity:1!important;transform:none!important}.net .links path{stroke-dashoffset:0!important}
   .hero{background:#041635!important;color:#fff;min-height:60vh}
+  .js .slide.hero{padding:0}
   .hero-logo,.hero-tag,.hero-cta,.hero-rule{opacity:1;animation:none}
   .hero-tag{color:#fff}
   .btn{color:#fff;border-color:rgba(255,255,255,.5);background:none}
