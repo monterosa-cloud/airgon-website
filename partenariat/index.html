@@ -33,7 +33,7 @@
   --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
   --maxw:1180px;
-  --symbol:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjExNjAgNjcgMzc5IDM3OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTExNjYgMjU2TDEyNTcgOTdIMTQ0NEwxNTMzIDI1NkwxNDQ0IDQxNkgxMjU3WiIvPjxjaXJjbGUgY3g9IjEzNDkiIGN5PSIyNTYiIHI9IjEwOSIvPjwvc3ZnPg==);
+  --symbol:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjExNjAgNjcgMzc5IDM3OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTExNjYgMjU2TDEyNTcgOTdIMTQ0NEwxNTMzIDI1NkwxNDQ0IDQxNkgxMjU3WiIvPjxjaXJjbGUgY3g9IjEzNDkiIGN5PSIyNTYiIHI9IjEwOSIvPjwvc3ZnPg==);--hex:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjExNjQgOTUgMzcxIDMyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9Ii45IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTE2NiAyNTZMMTI1NyA5N0gxNDQ0TDE1MzMgMjU2TDE0NDQgNDE2SDEyNTdaIi8+PC9zdmc+);
   --hbar:60px;   /* hauteur de la barre blanche du haut */
 }
 *{box-sizing:border-box}
@@ -73,16 +73,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky-2);outline-offs
 .navbtns button svg{width:20px;height:20px}
 .navbtns button.prev svg{transform:rotate(180deg)}
 
-/* ---------- vues : accueil en fourche, méthode à gauche, équipe à droite ---------- */
+/* ---------- vues : accueil en fourche, équipe à gauche, parcours à droite (comme les deux boutons de l'accueil) ---------- */
 .js body{overflow:hidden}
 .js .view{position:fixed;inset:0;z-index:20;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-behavior:smooth;background:radial-gradient(1200px 600px at 70% -20%,rgba(24,84,216,.28),transparent 60%),var(--navy-900);visibility:hidden;transition:transform .75s var(--ease),visibility 0s linear .75s}
-.js .deck{transform:translateX(-100%);scroll-snap-type:y proximity}
-.js .teamview{transform:translateX(100%)}
+.js .deck{transform:translateX(100%);scroll-snap-type:y proximity}
+.js .teamview{transform:translateX(-100%)}
 .js body[data-view="deck"] .deck,.js body[data-view="team"] .teamview{transform:none;visibility:visible;transition:transform .75s var(--ease),visibility 0s}
 .js .hero{position:fixed;inset:0;z-index:10;transition:transform .75s var(--ease)}   /* fixe : son glissement n'élargit jamais la page (sinon dézoom sur téléphone) */
-.js body[data-view="deck"] .hero{transform:translateX(30%)}
-.js body[data-view="team"] .hero{transform:translateX(-30%)}
-.flipx svg{transform:rotate(180deg)}
+.js body[data-view="deck"] .hero{transform:translateX(-30%)}
+.js body[data-view="team"] .hero{transform:translateX(30%)}
+.flipx svg{transform:rotate(180deg)}   /* flèche du bouton « Accueil » */
 .tb-left{display:flex;align-items:center;gap:18px;pointer-events:auto;flex:none}
 .topbar{gap:16px}
 .topbar .counter{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;transition:opacity .3s var(--ease)}
@@ -99,28 +99,26 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky-2);outline-offs
 .slide{min-height:100vh;min-height:100svh;scroll-snap-align:start;position:relative;display:grid;place-items:center;padding:96px 28px 88px;overflow:hidden;isolation:isolate}
 .slide + .slide{border-top:1px solid rgba(255,255,255,.05)}
 
-/* accueil */
-.slide.hero{padding:0;background:var(--navy-950)}
+/* accueil, d'après la maquette de Giorgio (9 déc. 2026) : halo central sur fond bleu nuit, hexagone en haut à droite,
+   slogan sur deux lignes (la seconde en bleu clair), deux boutons en pilule de même largeur */
+.slide.hero{padding:0;background:#050a1b}
 .js .slide.hero{padding-top:var(--hbar)}   /* le contenu se centre sous la barre blanche */
-.hero-bg{position:absolute;inset:0;overflow:hidden;z-index:-1;background:radial-gradient(900px 520px at 50% 45%,rgba(24,84,216,.42),transparent 65%),var(--navy-950)}
+.hero-bg{position:absolute;inset:0;overflow:hidden;z-index:-1;background:radial-gradient(ellipse 62% 56% at 50% 46%,#16235a 0%,#142153 10%,#0e183b 38%,#0c1433 49%,#09112b 64%,#070d23 80%,#050a1b 100%)}
 .js .hero-bg{top:var(--hbar)}
-.hero-floor{position:absolute;left:0;right:0;bottom:0;height:34%;opacity:.75;-webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%)}
-.hero-floor .waves{width:100%;height:100%}
-.hero-symbol{position:absolute;right:0;top:0;width:min(42vw,580px);aspect-ratio:1/1;transform:translate(17%,-40%);background:var(--symbol) no-repeat center/contain;opacity:.2}
-.hero-in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 24px;max-width:900px}
-.hero-logo{width:min(66vw,500px);max-width:100%;height:auto;aspect-ratio:1829/335;display:block;overflow:visible;color:#fff;opacity:0;transform:translateY(10px);animation:logoIn 1.2s var(--ease) .15s forwards}
-.hero-rule{width:48px;height:2px;background:var(--sky);opacity:0;animation:fadeUp 1s var(--ease) .7s forwards}
-.hero-tag{font-size:clamp(22px,2.6vw,32px);font-weight:500;letter-spacing:-.015em;line-height:1.3;color:var(--text);max-width:26ch;opacity:0;animation:fadeUp 1s var(--ease) .9s forwards;text-wrap:balance}
-.hero-cta{opacity:0;animation:fadeUp 1s var(--ease) 1.25s forwards;margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-/* accueil : boutons à la largeur de leur texte, puis un simple lien vers l'équipe sur sa propre ligne */
-.hero-in{max-width:1060px}
-@media (max-width:980px){.hero-in{padding:0 44px}}
-.hero-cta .btn{justify-content:center;text-align:center}
-.hero-link{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;font-size:15.5px;font-weight:600;color:var(--sky-2);text-decoration:none}
-.hero-link span{border-bottom:1px solid transparent;transition:border-color .25s}
-.hero-link:hover{color:#fff}.hero-link:hover span{border-bottom-color:currentColor}
-.hero-link svg{width:18px;height:18px;flex:none}
-@media (max-width:800px){.hero-cta .btn{width:min(100%,424px)}}   /* empilés : même largeur pour les deux boutons */
+.hero-symbol{position:absolute;left:71.4%;top:17.7%;width:clamp(230px,39.4vw,760px);aspect-ratio:371/323;transform:translateY(-50%);background:var(--hex) no-repeat center/100% 100%;opacity:.14}
+.hero-in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;padding:0 24px;max-width:1100px}
+.hero-logo{width:min(59.5vw,980px,112vh);max-width:100%;height:auto;aspect-ratio:1829/335;display:block;overflow:visible;color:#fff;opacity:0;transform:translateY(10px);animation:logoIn 1.2s var(--ease) .15s forwards}
+.hero-rule{width:50px;height:2px;margin-top:clamp(24px,3.5vw,54px);background:#6a99ee;opacity:0;animation:fadeUp 1s var(--ease) .7s forwards}
+.hero-tag{margin-top:clamp(18px,2.3vw,36px);font-size:clamp(22px,2.55vw,42px);font-weight:400;letter-spacing:0;line-height:1.36;color:#fff;opacity:0;animation:fadeUp 1s var(--ease) .9s forwards;text-wrap:balance}
+.hero-tag:not(.duo){max-width:26ch}
+.hero-tag.duo span{display:block}
+.hero-tag .l2{font-weight:600;color:#afc7fa}
+.hero-cta{margin-top:clamp(28px,3.5vw,54px);display:flex;gap:14px;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp 1s var(--ease) 1.25s forwards}
+.hero-cta .btn{justify-content:center;min-width:clamp(220px,16.65vw,264px);min-height:clamp(48px,3.65vw,58px);padding:10px 28px;border-radius:999px;font-size:clamp(15px,1.11vw,17.5px);font-weight:700;text-align:center;background:transparent;border-color:rgba(255,255,255,.22);color:#fff}
+.hero-cta .btn:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.6)}
+.hero-cta .btn.primary{background:#6a99ee;border-color:#6a99ee;color:#060b1e}
+.hero-cta .btn.primary:hover{background:#8fb3f4;border-color:#8fb3f4}
+@media (max-width:980px){.hero-in{padding:0 28px}}
 .scroll-hint{position:absolute;bottom:28px;left:0;right:0;margin:0 auto;width:max-content;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;letter-spacing:.16em;text-indent:.16em;text-transform:uppercase;color:var(--muted);opacity:0;animation:fadeUp 1s var(--ease) 2s forwards}
 .scroll-hint svg{width:18px;height:18px;color:var(--sky-2)}
 
@@ -372,17 +370,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky-2);outline-offs
   body{font-size:16px}
   .btn{width:100%;max-width:360px;justify-content:space-between;padding:14px 18px;font-size:15px;text-align:left}
   .panel{padding:14px 14px 12px}
-  .hero-logo{width:min(74vw,340px)}
+  .hero-logo{width:min(78vw,340px)}
+  .hero-tag{font-size:min(22px,5.6vw)}
   .pillars{grid-template-columns:1fr}
 }
 /* écran très bas (téléphone tenu à l'horizontale) : accueil compact, tout tient dans le panneau */
 @media (max-height:500px){
-  .hero-in{gap:12px}
   .hero-logo{width:min(40vw,280px)}
-  .hero-tag{font-size:19px;max-width:none}
-  .hero-cta{gap:10px}
-  .hero-cta .btn{flex:0 1 calc(50% - 5px);width:auto;max-width:300px;padding:10px 14px;font-size:14px}   /* côte à côte, de même largeur */
-  .hero-link{margin-top:0;font-size:14px}
+  .hero-rule{margin-top:12px}
+  .hero-tag{margin-top:10px;font-size:18px;line-height:1.3}
+  .hero-cta{margin-top:14px;gap:10px;flex-wrap:nowrap}
+  .hero-cta .btn{flex:none;width:200px;min-width:0;min-height:42px;padding:9px 16px;font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -427,13 +425,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky-2);outline-offs
 <section class="slide hero" id="top" data-title="Airgon">
   <div class="hero-bg" aria-hidden="true">
     <div class="hero-symbol"></div>
-    <div class="hero-floor"><svg class="waves" viewBox="0 0 1600 520" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#44a8fc" stop-opacity="0"/><stop offset=".25" stop-color="#44a8fc"/><stop offset=".75" stop-color="#8fcbff"/><stop offset="1" stop-color="#44a8fc" stop-opacity="0"/></linearGradient></defs><g fill="none" stroke-width="2.6"><path d="M-40 90 C60 64 60 64 160 90 C260 116 260 116 360 90 C460 64 460 64 560 90 C660 116 660 116 760 90 C860 64 860 64 960 90 C1060 116 1060 116 1160 90 C1260 64 1260 64 1360 90 C1460 116 1460 116 1560 90 C1660 64 1660 64 1760 90" stroke="url(#wg)" stroke-opacity="0.85"/><path d="M-40 124 C60 96 60 96 160 124 C260 152 260 152 360 124 C460 96 460 96 560 124 C660 152 660 152 760 124 C860 96 860 96 960 124 C1060 152 1060 152 1160 124 C1260 96 1260 96 1360 124 C1460 152 1460 152 1560 124 C1660 96 1660 96 1760 124" stroke="url(#wg)" stroke-opacity="0.79"/><path d="M-40 158 C60 129 60 129 160 158 C260 187 260 187 360 158 C460 129 460 129 560 158 C660 187 660 187 760 158 C860 129 860 129 960 158 C1060 187 1060 187 1160 158 C1260 129 1260 129 1360 158 C1460 187 1460 187 1560 158 C1660 129 1660 129 1760 158" stroke="url(#wg)" stroke-opacity="0.73"/><path d="M-40 192 C60 162 60 162 160 192 C260 222 260 222 360 192 C460 162 460 162 560 192 C660 222 660 222 760 192 C860 162 860 162 960 192 C1060 222 1060 222 1160 192 C1260 162 1260 162 1360 192 C1460 222 1460 222 1560 192 C1660 162 1660 162 1760 192" stroke="url(#wg)" stroke-opacity="0.67"/><path d="M-40 226 C60 194 60 194 160 226 C260 258 260 258 360 226 C460 194 460 194 560 226 C660 258 660 258 760 226 C860 194 860 194 960 226 C1060 258 1060 258 1160 226 C1260 194 1260 194 1360 226 C1460 258 1460 258 1560 226 C1660 194 1660 194 1760 226" stroke="url(#wg)" stroke-opacity="0.61"/><path d="M-40 260 C60 226 60 226 160 260 C260 294 260 294 360 260 C460 226 460 226 560 260 C660 294 660 294 760 260 C860 226 860 226 960 260 C1060 294 1060 294 1160 260 C1260 226 1260 226 1360 260 C1460 294 1460 294 1560 260 C1660 226 1660 226 1760 260" stroke="url(#wg)" stroke-opacity="0.55"/><path d="M-40 294 C60 259 60 259 160 294 C260 329 260 329 360 294 C460 259 460 259 560 294 C660 329 660 329 760 294 C860 259 860 259 960 294 C1060 329 1060 329 1160 294 C1260 259 1260 259 1360 294 C1460 329 1460 329 1560 294 C1660 259 1660 259 1760 294" stroke="url(#wg)" stroke-opacity="0.49"/><path d="M-40 328 C60 292 60 292 160 328 C260 364 260 364 360 328 C460 292 460 292 560 328 C660 364 660 364 760 328 C860 292 860 292 960 328 C1060 364 1060 364 1160 328 C1260 292 1260 292 1360 328 C1460 364 1460 364 1560 328 C1660 292 1660 292 1760 328" stroke="url(#wg)" stroke-opacity="0.43"/><path d="M-40 362 C60 324 60 324 160 362 C260 400 260 400 360 362 C460 324 460 324 560 362 C660 400 660 400 760 362 C860 324 860 324 960 362 C1060 400 1060 400 1160 362 C1260 324 1260 324 1360 362 C1460 400 1460 400 1560 362 C1660 324 1660 324 1760 362" stroke="url(#wg)" stroke-opacity="0.37"/><path d="M-40 396 C60 356 60 356 160 396 C260 436 260 436 360 396 C460 356 460 356 560 396 C660 436 660 436 760 396 C860 356 860 356 960 396 C1060 436 1060 436 1160 396 C1260 356 1260 356 1360 396 C1460 436 1460 436 1560 396 C1660 356 1660 356 1760 396" stroke="url(#wg)" stroke-opacity="0.31"/><path d="M-40 430 C60 389 60 389 160 430 C260 471 260 471 360 430 C460 389 460 389 560 430 C660 471 660 471 760 430 C860 389 860 389 960 430 C1060 471 1060 471 1160 430 C1260 389 1260 389 1360 430 C1460 471 1460 471 1560 430 C1660 389 1660 389 1760 430" stroke="url(#wg)" stroke-opacity="0.25"/></g></svg></div>
   </div>
   <div class="hero-in">
     <svg class="hero-logo" role="img" aria-label="Airgon" viewBox="0 0 1829 335"><use href="#logo"/></svg>
     <div class="hero-rule"></div>
-    <h1 class="hero-tag" data-edit="hero.tagline">Ce que vous avez bâti mérite de durer et de grandir</h1>
-    <div class="hero-cta"><a class="btn primary" href="mailto:giorgio@airgon-group.com?subject=%C3%89change%20confidentiel%20avec%20Airgon"><span data-edit="hero.contact">Parlons de votre société</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="#parcours"><span data-edit="hero.button">Comment Airgon travaille avec les entrepreneurs</span></a><a class="hero-link" href="#equipe"><span data-edit="hero.button2">Découvrez l’équipe Airgon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <h1 class="hero-tag duo"><span class="l1" data-edit="hero.tagline">Ce que vous avez bâti</span> <span class="l2" data-edit="hero.tagline2">mérite de durer et de grandir</span></h1>
+    <div class="hero-cta"><a class="btn primary" href="#equipe"><span data-edit="hero.button2">Notre équipe</span></a><a class="btn" href="#parcours"><span data-edit="hero.button">Notre approche</span></a></div>
   </div>
 </section>
 
@@ -747,6 +744,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky-2);outline-offs
   }
   addEventListener('popstate',()=>setView(routeOf(location.hash.slice(1)),false,false));
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+    if(e.defaultPrevented)return;   // mode édition : un clic dans le texte d'un bouton le rend modifiable, sans changer de page
     const r=routeOf(a.getAttribute('href').slice(1));e.preventDefault();setView(r,true,true);
   }));
 
@@ -778,12 +776,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky-2);outline-offs
     if(e.target.matches('input,textarea,select')||e.target.isContentEditable)return;
     const onCtl=e.target.closest('a,button');
     if(view==='home'){
-      if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();setView({v:'deck',id:slides[0].id},true,false)}
-      else if(e.key==='ArrowRight'&&teamview){e.preventDefault();setView({v:'team'},true,false)}
+      if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();setView({v:'deck',id:slides[0].id},true,false)}
+      else if(e.key==='ArrowLeft'&&teamview){e.preventDefault();setView({v:'team'},true,false)}
       return;
     }
     if(e.key==='Escape'){e.preventDefault();setView({v:'home'},true,false);return}
-    if(view==='team'){if(e.key==='ArrowLeft'){e.preventDefault();setView({v:'home'},true,false)}return}
+    if(view==='team'){if(e.key==='ArrowRight'){e.preventDefault();setView({v:'home'},true,false)}return}
     if(e.key===' '){if(onCtl)return;e.preventDefault();go(current+(e.shiftKey?-1:1));return}
     if(['ArrowDown','PageDown'].includes(e.key)){e.preventDefault();go(current+1)}
     else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(current-1)}
